@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethereal Mist In The Mountains | Find Legit Perfume Shops</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Baguio Scent Guide</a>
+    <nav>
+      <a href="index.html#shops" class="active">Shops</a>
+      <a href="index.html#map">Map</a>
+      <a href="about.html">About &amp; Contact</a>
+      <button id="open-quiz-btn" class="nav-btn">Find My Scent</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h1>Discover Legit Perfume Shops in Baguio</h1>
+      <p>Explore local boutiques, custom oil bars, and designer fragrance counters across the City of Pines.</p>
+      
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search by area or scent (e.g., Session Road, SM Baguio, Pine)...">
+        <button id="search-btn" class="btn-primary">Search</button>
+      </div>
+
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="all">All Shops</button>
+        <button class="pill" data-filter="Woody & Fresh">Woody &amp; Fresh</button>
+        <button class="pill" data-filter="Oil-Based & Custom">Oil-Based &amp; Custom</button>
+        <button class="pill" data-filter="Designer & Niche">Designer &amp; Niche</button>
+        <button class="pill" data-filter="saved">Saved (<span id="saved-count">0</span>)</button>
+      </div>
+    </section>
+
+    <section class="section-header">
+      <h2>Verified Baguio Fragrance Directory</h2>
+      <p id="results-count">Showing 5 verified shops in Baguio City</p>
+    </section>
+
+    <section id="shops"></section>
+
+    <section id="map" class="map-section">
+      <div class="section-header">
+        <h2>Interactive Baguio Scent Map</h2>
+        <p>Click a landmark pin to inspect nearby legit fragrance spots.</p>
+      </div>
+
+      <div class="map-container">
+        <div class="map-board" aria-label="Stylized map of Baguio City fragrance hubs">
+          <div class="map-road road-session"></div>
+          <div class="map-road road-harrison"></div>
+          <div class="map-park">Burnham Park</div>
+
+          <button class="map-pin active" style="top: 38%; left: 54%;" data-shop-id="1">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Session Road</span>
+          </button>
+
+          <button class="map-pin" style="top: 52%; left: 66%;" data-shop-id="2">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Upper Session</span>
+          </button>
+
+          <button class="map-pin" style="top: 64%; left: 78%;" data-shop-id="3">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Luneta Hill / SM</span>
+          </button>
+
+          <button class="map-pin" style="top: 26%; left: 62%;" data-shop-id="4">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Porta Vaga Mall</span>
+          </button>
+
+          <button class="map-pin" style="top: 58%; left: 32%;" data-shop-id="5">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Burnham / Harrison</span>
+          </button>
+        </div>
+
+        <div class="map-preview" id="map-preview"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="shop-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="close-shop-modal" aria-label="Close modal">&times;</button>
+      <div id="shop-modal-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="quiz-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="close-quiz-modal" aria-label="Close quiz">&times;</button>
+      <h2>Find Your Baguio Signature Scent</h2>
+      <p class="modal-subtitle">Answer two quick questions to match with a verified local shop.</p>
+      
+      <form id="scent-quiz-form">
+        <div class="form-group">
+          <label for="quiz-vibe">1. What vibe fits you best in Baguio's cool weather?</label>
+          <select id="quiz-vibe" required>
+            <option value="Woody & Fresh">Crisp pine trees, morning fog &amp; clean cedar</option>
+            <option value="Oil-Based & Custom">Cozy, long-lasting custom oil blends</option>
+            <option value="Designer & Niche">Warm vanilla, amber, and imported designer classics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-budget">2. What are you looking to buy today?</label>
+          <select id="quiz-budget" required>
+            <option value="decant">Travel decants / 10ml pocket sprays</option>
+            <option value="custom">Custom mixed perfume oil</option>
+            <option value="full">Full sealed retail bottle or gift set</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Match My Shop</button>
+      </form>
+
+      <div id="quiz-result" class="quiz-result hidden"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Ethereal Mist In The Mountains. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const shopsData = [
+      {
+        id: 1,
+        name: "Pine & Mist Perfumery",
+        area: "Session Road, Baguio City",
+        landmark: "Mid-Session Road, near Malcolm Square",
+        category: "Woody & Fresh",
+        tag: "Woody & Fresh Scents",
+        hours: "9:30 AM – 8:00 PM",
+        priceRange: "₱350 – ₱1,800",
+        description: "Local boutique offering hand-blended pine, cedar, and crisp mountain air fragrances.",
+        bestSellers: ["Cordillera Fog EDP", "Benguet Pine & Rain", "White Cedar Mist"],
+        authenticityNote: "In-house small-batch formulations with FDA-notified ingredients."
+      },
+      {
+        id: 2,
+        name: "Session Scent Bar",
+        area: "Upper Session Road, Baguio City",
+        landmark: "Upper Session Road, 3 mins from Post Office Loop",
+        category: "Oil-Based & Custom",
+        tag: "Oil-Based & Custom",
+        hours: "10:00 AM – 8:30 PM",
+        priceRange: "₱250 – ₱1,200",
+        description: "Create your own long-lasting perfume blend with help from local scent specialists.",
+        bestSellers: ["Custom 30% Oil Blend", "Roasted Sagada Coffee & Amber", "Eucalyptus Breeze"],
+        authenticityNote: "Pure imported fragrance oils mixed fresh at the counter in front of you."
+      },
+      {
+        id: 3,
+        name: "Highland Fragrance Lounge",
+        area: "Luneta Hill, Baguio City",
+        landmark: "Luneta Hill (SM City Baguio Vicinity)",
+        category: "Designer & Niche",
+        tag: "Designer & Niche",
+        hours: "10:00 AM – 9:00 PM",
+        priceRange: "₱450 (Decants) – ₱9,500",
+        description: "Wide collection of imported perfumes, decants, and gift sets for cool weather.",
+        bestSellers: ["5ml & 10ml Authentic Decants", "Cold-Weather Amber & Spice", "Designer Gift Coffrets"],
+        authenticityNote: "100% batch-code verified retail bottles with transparent decanting."
+      },
+      {
+        id: 4,
+        name: "Porta Vaga Scent Vault",
+        area: "Porta Vaga Mall, Session Road",
+        landmark: "2nd Floor, Porta Vaga Mall, Session Road",
+        category: "Designer & Niche",
+        tag: "Designer & Niche",
+        hours: "9:00 AM – 8:00 PM",
+        priceRange: "₱300 – ₱7,800",
+        description: "Trusted counter for authentic designer testers, travel atomizers, and classic everyday scents.",
+        bestSellers: ["Fresh Citrus & Bergamot", "Iris & White Musk", "Travel Atomizer Refills"],
+        authenticityNote: "Authorized distributor stock with verifiable serial and batch stickers."
+      },
+      {
+        id: 5,
+        name: "Burnham Botanicals & Oils",
+        area: "Harrison Road, Baguio City",
+        landmark: "Across Burnham Park Lake Area",
+        category: "Woody & Fresh",
+        tag: "Woody & Fresh Scents",
+        hours: "8:30 AM – 7:30 PM",
+        priceRange: "₱200 – ₱950",
+        description: "Botanical roll-ons, linen mists, and earthy highland scents inspired by Baguio's parks.",
+        bestSellers: ["Morning Dew Roll-On", "Crisp Cypress & Sage", "Lavender & Pine Pillow Mist"],
+        authenticityNote: "Locally crafted botanical extracts sourced from Cordillera growers."
+      }
+    ];
+
+    let activeCategory = "all";
+    let savedIds = JSON.parse(localStorage.getItem("baguioSavedShops") || "[]");
+
+    const shopsContainer = document.getElementById("shops");
+    const searchInput = document.getElementById("search-input");
+    const searchBtn = document.getElementById("search-btn");
+    const filterPills = document.querySelectorAll(".pill");
+    const resultsCount = document.getElementById("results-count");
+    const savedCountEl = document.getElementById("saved-count");
+    const mapPins = document.querySelectorAll(".map-pin");
+    const mapPreview = document.getElementById("map-preview");
+
+    function updateSavedCount() {
+      savedCountEl.textContent = savedIds.length;
+    }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("baguioSavedShops", JSON.stringify(savedIds));
+      updateSavedCount();
+      renderShops();
+    }
+
+    function renderShops() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = shopsData.filter(shop => {
+        const matchesCategory =
+          activeCategory === "all" ||
+          (activeCategory === "saved" && savedIds.includes(shop.id)) ||
+          shop.category === activeCategory;
+
+        const matchesSearch =
+          !query ||
+          shop.name.toLowerCase().includes(query) ||
+          shop.area.toLowerCase().includes(query) ||
+          shop.landmark.toLowerCase().includes(query) ||
+          shop.description.toLowerCase().includes(query) ||
+          shop.bestSellers.some(scent => scent.toLowerCase().includes(query));
+
+        return matchesCategory && matchesSearch;
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} verified shop${filtered.length === 1 ? "" : "s"} in Baguio City`;
+
+      if (filtered.length === 0) {
+        shopsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>No shops matched your filter</h3>
+            <p>Try searching for "Session Road", "SM", "Luneta Hill", or reset your filters.</p>
+            <button class="btn-primary" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      shopsContainer.innerHTML = filtered.map(shop => {
+        const isSaved = savedIds.includes(shop.id);
+        return `
+          <article class="shop-card">
+            <div class="card-top">
+              <h3>${shop.name}</h3>
+              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${shop.id})" title="${isSaved ? "Remove from saved" : "Save shop"}">
+                ${isSaved ? "♥ Saved" : "♡ Save"}
+              </button>
+            </div>
+            <p class="location">${shop.area}</p>
+            <span class="tag">${shop.tag}</span>
+            <p class="card-desc">${shop.description}</p>
+            <div class="card-footer">
+              <span class="price-text">${shop.priceRange}</span>
+              <button class="btn-outline" onclick="openShopModal(${shop.id})">View Scents</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function resetFilters() {
+      searchInput.value = "";
+      activeCategory = "all";
+      filterPills.forEach(p => p.classList.remove("active"));
+      document.querySelector('.pill[data-filter="all"]').classList.add("active");
+      renderShops();
+    }
+
+    function renderMapPreview(shopId) {
+      const shop = shopsData.find(s => s.id === Number(shopId));
+      if (!shop) return;
+
+      mapPreview.innerHTML = `
+        <span class="tag">${shop.tag}</span>
+        <h3>${shop.name}</h3>
+        <p class="location"><strong>Landmark:</strong> ${shop.landmark}</p>
+        <p class="location"><strong>Hours:</strong> ${shop.hours} &bull; <strong>Price:</strong> ${shop.priceRange}</p>
+        <p style="margin-bottom: 15px;">${shop.description}</p>
+        <button class="btn-primary" onclick="openShopModal(${shop.id})">Inspect Shop &amp; Scents</button>
+      `;
+    }
+
+    const shopModal = document.getElementById("shop-modal");
+    const shopModalContent = document.getElementById("shop-modal-content");
+    const closeShopModalBtn = document.getElementById("close-shop-modal");
+
+    function openShopModal(shopId) {
+      const shop = shopsData.find(s => s.id === Number(shopId));
+      if (!shop) return;
+
+      shopModalContent.innerHTML = `
+        <span class="tag">${shop.tag}</span>
+        <h2>${shop.name}</h2>
+        <p class="location">${shop.area} (${shop.landmark})</p>
+        <p style="margin: 12px 0;">${shop.description}</p>
+        <div class="modal-info-grid">
+          <div><strong>Open Hours:</strong><br>${shop.hours}</div>
+          <div><strong>Price Range:</strong><br>${shop.priceRange}</div>
+        </div>
+        <div class="modal-section">
+          <h4>Signature &amp; Must-Try Scents</h4>
+          <ul class="scent-list">
+            ${shop.bestSellers.map(s => `<li>${s}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="verify-badge">
+          <strong>✓ Legit Check:</strong> ${shop.authenticityNote}
+        </div>
+      `;
+      shopModal.classList.add("open");
+      shopModal.setAttribute("aria-hidden", "false");
+    }
+
+    closeShopModalBtn.addEventListener("click", () => {
+      shopModal.classList.remove("open");
+      shopModal.setAttribute("aria-hidden", "true");
+    });
+
+    const quizModal = document.getElementById("quiz-modal");
+    const openQuizBtn = document.getElementById("open-quiz-btn");
+    const closeQuizModalBtn = document.getElementById("close-quiz-modal");
+    const quizForm = document.getElementById("scent-quiz-form");
+    const quizResult = document.getElementById("quiz-result");
+
+    openQuizBtn.addEventListener("click", () => {
+      quizModal.classList.add("open");
+      quizModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeQuizModalBtn.addEventListener("click", () => {
+      quizModal.classList.remove("open");
+      quizModal.setAttribute("aria-hidden", "true");
+    });
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const vibe = document.getElementById("quiz-vibe").value;
+      const match = shopsData.find(s => s.category === vibe) || shopsData[0];
+
+      quizResult.classList.remove("hidden");
+      quizResult.innerHTML = `
+        <h4>Your Best Match: ${match.name}</h4>
+        <p class="location">${match.area}</p>
+        <p>${match.description}</p>
+        <p style="margin-top:8px;"><strong>Try first:</strong> ${match.bestSellers[0]}</p>
+      `;
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === shopModal) shopModal.classList.remove("open");
+      if (e.target === quizModal) quizModal.classList.remove("open");
+    });
+
+    searchInput.addEventListener("input", renderShops);
+    searchBtn.addEventListener("click", renderShops);
+
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeCategory = pill.dataset.filter;
+        renderShops();
+      });
+    });
+
+    mapPins.forEach(pin => {
+      pin.addEventListener("click", () => {
+        mapPins.forEach(p => p.classList.remove("active"));
+        pin.classList.add("active");
+        renderMapPreview(pin.dataset.shopId);
+      });
+    });
+
+    updateSavedCount();
+    renderShops();
+    renderMapPreview(1);
+  </script>
+</body>
+</html>
